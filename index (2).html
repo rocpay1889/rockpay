@@ -1,0 +1,825 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Indian Bank Credit Limit Guide</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        .bank-card {
+            transition: all 0.3s ease;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        .bank-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        }
+        .limit-badge {
+            background: linear-gradient(45deg, #ff6b6b, #feca57);
+        }
+        .guarantee-badge {
+            background: linear-gradient(45deg, #00b894, #00cec9);
+        }
+        .page {
+            display: none;
+        }
+        .page.active {
+            display: block;
+        }
+        @media (max-width: 768px) {
+            .bank-card {
+                transform: none !important;
+            }
+            .bank-card:hover {
+                transform: translateY(-2px);
+            }
+        }
+    </style>
+</head>
+<body class="bg-gradient-to-br from-blue-50 to-indigo-100 min-h-screen">
+    <!-- Header -->
+    <header class="bg-white shadow-lg sticky top-0 z-40">
+        <div class="container mx-auto px-4 sm:px-6 py-4">
+            <div class="flex items-center justify-between mb-2">
+                <button id="backBtn" onclick="goBack()" class="hidden bg-blue-600 text-white px-3 py-2 rounded-lg hover:bg-blue-700 transition-colors text-sm">
+                    ← Back
+                </button>
+                <div class="flex-1"></div>
+            </div>
+            <h1 class="text-2xl sm:text-3xl lg:text-4xl font-bold text-center text-gray-800">🏦 Indian Bank Credit Limit Guide</h1>
+            <p class="text-center text-gray-600 mt-2 text-sm sm:text-base">25 Premium Banks with Guaranteed Availability</p>
+            <div class="flex justify-center mt-4">
+                <div class="guarantee-badge px-3 sm:px-4 py-2 rounded-full text-white font-semibold text-xs sm:text-sm text-center">
+                    ✅ Guaranteed Available | Complete Kit | Holder Included
+                </div>
+            </div>
+            
+            <!-- Important Disclaimer -->
+            <div id="disclaimer" class="bg-red-50 border-l-4 border-red-400 p-4 mt-4 mx-4 sm:mx-6 relative">
+                <button onclick="closeDisclaimer()" class="absolute top-2 right-2 text-red-400 hover:text-red-600 text-xl font-bold">
+                    ×
+                </button>
+                <div class="flex pr-8">
+                    <div class="flex-shrink-0">
+                        <span class="text-red-400 text-xl">⚠️</span>
+                    </div>
+                    <div class="ml-3">
+                        <h3 class="text-sm font-medium text-red-800">महत्वपूर्ण सूचना / Important Notice</h3>
+                        <div class="mt-2 text-sm text-red-700">
+                            <p class="mb-2"><strong>₹999 Contact Fee क्या है?</strong></p>
+                            <ul class="list-disc list-inside space-y-1">
+                                <li>यह ₹999 Account Holder से Contact करने की फीस है</li>
+                                <li>यह Platform द्वारा ली जाने वाली Service Fee है</li>
+                                <li>हम 100% Guarantee देते हैं कि Holder के पास Account मिलेगा</li>
+                                <li>Payment के बाद 20 मिनट में Dealer आपसे Contact करेगा</li>
+                            </ul>
+                            <p class="mt-2 font-semibold">🔒 Platform Guarantee: Account मिलना Guaranteed है!</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="container mx-auto px-4 sm:px-6 py-4 sm:py-8">
+        <!-- Home Page -->
+        <div id="homePage" class="page active">
+            <!-- Filter Section -->
+            <div class="bg-white rounded-lg shadow-md p-4 sm:p-6 mb-6 sm:mb-8">
+                <h2 class="text-xl sm:text-2xl font-semibold mb-4 text-gray-800">🔍 Filter Banks</h2>
+                <div class="flex flex-col sm:flex-row flex-wrap gap-3 sm:gap-4">
+                    <select id="bankTypeFilter" class="px-3 sm:px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 text-sm sm:text-base">
+                        <option value="all">All Banks</option>
+                        <option value="public">Public Banks</option>
+                        <option value="private">Private Banks</option>
+                    </select>
+                    <select id="limitFilter" class="px-3 sm:px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 text-sm sm:text-base">
+                        <option value="all">All Limits</option>
+                        <option value="low">2-10 Crores</option>
+                        <option value="high">10+ Crores</option>
+                    </select>
+                    <button onclick="resetFilters()" class="px-4 sm:px-6 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors text-sm sm:text-base">
+                        Reset Filters
+                    </button>
+                </div>
+            </div>
+
+            <!-- Banks Grid -->
+            <div id="banksGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
+                <!-- Bank cards will be generated here -->
+            </div>
+        </div>
+
+        <!-- Bank Details Page -->
+        <div id="bankDetailsPage" class="page">
+            <div id="bankDetailsContent" class="bg-white rounded-lg shadow-md p-4 sm:p-6">
+                <!-- Bank details will be loaded here -->
+            </div>
+        </div>
+
+        <!-- Payment Page -->
+        <div id="paymentPage" class="page">
+            <div id="paymentContent" class="bg-white rounded-lg shadow-md p-4 sm:p-6 max-w-md mx-auto">
+                <!-- Payment content will be loaded here -->
+            </div>
+        </div>
+
+        <!-- Payment Status Page -->
+        <div id="paymentStatusPage" class="page">
+            <div id="paymentStatusContent" class="bg-white rounded-lg shadow-md p-4 sm:p-6 max-w-md mx-auto text-center">
+                <!-- Payment status will be loaded here -->
+            </div>
+        </div>
+    </main>
+
+    <script>
+        const banks = [
+            {
+                name: "State Bank of India (SBI)",
+                type: "public",
+                limit: "25 Crores",
+                limitValue: 25,
+                contactFee: "999",
+                interest: "8.5% - 12%",
+                features: ["Largest Network", "Digital Banking", "Corporate Loans"],
+                contact: "1800-11-2211",
+                website: "sbi.co.in",
+                details: "India's largest public sector bank with over 24,000 branches worldwide. Offers comprehensive banking services including personal banking, corporate banking, international banking, and treasury operations. Known for government salary accounts, pension payments, and large-scale project financing. Strong digital presence with YONO app and internet banking."
+            },
+            {
+                name: "HDFC Bank",
+                type: "private",
+                limit: "20 Crores",
+                limitValue: 20,
+                contactFee: "999",
+                interest: "9% - 13%",
+                features: ["Fast Processing", "Premium Service", "Business Loans"],
+                contact: "1800-266-4332",
+                website: "hdfcbank.com",
+                details: "India's largest private sector bank by assets. Known for excellent customer service, innovative banking products, and strong digital banking platform. Offers premium banking services, wealth management, and corporate banking solutions. Popular for credit cards, home loans, and business banking with quick loan approvals."
+            },
+            {
+                name: "ICICI Bank",
+                type: "private",
+                limit: "18 Crores",
+                limitValue: 18,
+                contactFee: "999",
+                interest: "8.75% - 12.5%",
+                features: ["Online Banking", "Mobile App", "SME Loans"],
+                contact: "1800-200-3344",
+                website: "icicibank.com",
+                details: "Leading private sector bank with strong technology focus. Pioneer in internet banking and mobile banking services. Offers comprehensive retail and corporate banking services. Known for iMobile app, instant banking services, and innovative financial products. Strong presence in investment banking and insurance."
+            },
+            {
+                name: "Punjab National Bank (PNB)",
+                type: "public",
+                limit: "15 Crores",
+                limitValue: 15,
+                contactFee: "999",
+                interest: "8.25% - 11.5%",
+                features: ["Government Schemes", "Farmer Loans", "MSME Support"],
+                contact: "1800-180-2222",
+                website: "pnbindia.in",
+                details: "India's second-largest public sector bank with rich heritage since 1894. Strong focus on agricultural financing, MSME lending, and government business. Offers comprehensive banking services with extensive branch network across India. Known for pension payments, salary accounts, and rural banking services."
+            },
+            {
+                name: "Axis Bank",
+                type: "private",
+                limit: "16 Crores",
+                limitValue: 16,
+                contactFee: "999",
+                interest: "9.25% - 13.5%",
+                features: ["Innovative Products", "Customer Service", "Trade Finance"],
+                contact: "1800-419-5959",
+                website: "axisbank.com",
+                details: "Third-largest private sector bank in India known for innovative banking solutions. Strong in retail banking, corporate banking, and international banking. Offers premium banking services, trade finance, and treasury operations. Popular for personal loans, credit cards, and business banking solutions."
+            },
+            {
+                name: "Kotak Mahindra Bank",
+                type: "private",
+                limit: "12 Crores",
+                limitValue: 12,
+                contactFee: "999",
+                interest: "9.5% - 14%",
+                features: ["Wealth Management", "Private Banking", "Investment"],
+                contact: "1800-274-0110",
+                website: "kotak.com",
+                details: "Premium private sector bank known for wealth management and investment banking services. Offers personalized banking solutions, private banking, and corporate banking. Strong in securities trading, mutual funds, and insurance. Popular among high-net-worth individuals and corporate clients."
+            },
+            {
+                name: "Bank of Baroda",
+                type: "public",
+                limit: "14 Crores",
+                limitValue: 14,
+                contactFee: "999",
+                interest: "8% - 11.75%",
+                features: ["International Banking", "Agri Loans", "Retail Banking"],
+                contact: "1800-258-4455",
+                website: "bankofbaroda.in",
+                details: "India's international bank with presence in 17 countries. Strong in international trade finance, foreign exchange, and NRI banking services. Offers comprehensive banking solutions including retail, corporate, and agricultural banking. Known for government business, project financing, and overseas operations."
+            },
+            {
+                name: "Canara Bank",
+                type: "public",
+                limit: "10 Crores",
+                limitValue: 10,
+                contactFee: "999",
+                interest: "8.15% - 11.25%",
+                features: ["South India Focus", "Agri Banking", "MSME Loans"],
+                contact: "1800-425-0018",
+                website: "canarabank.com",
+                details: "Leading public sector bank with strong presence in South India. Established in 1906, known for agricultural financing, MSME lending, and retail banking. Offers digital banking services, mobile banking, and comprehensive financial solutions. Strong network in Karnataka, Kerala, and Tamil Nadu."
+            },
+            {
+                name: "Union Bank of India",
+                type: "public",
+                limit: "11 Crores",
+                limitValue: 11,
+                contactFee: "999",
+                interest: "8.35% - 11.5%",
+                features: ["Corporate Banking", "Project Finance", "Treasury"],
+                contact: "1800-222-244",
+                website: "unionbankofindia.co.in",
+                details: "Major public sector bank formed through merger of Union Bank, Andhra Bank, and Corporation Bank. Strong in corporate banking, project financing, and treasury operations. Offers comprehensive banking services with focus on infrastructure financing and government business."
+            },
+            {
+                name: "IndusInd Bank",
+                type: "private",
+                limit: "13 Crores",
+                limitValue: 13,
+                contactFee: "999",
+                interest: "9.75% - 14.25%",
+                features: ["Personalized Service", "Digital Innovation", "SME Focus"],
+                contact: "1800-267-7777",
+                website: "indusind.com",
+                details: "Fast-growing private sector bank known for personalized banking services and digital innovation. Strong in consumer banking, vehicle financing, and SME lending. Offers premium banking services, wealth management, and corporate banking solutions with focus on customer experience."
+            },
+            {
+                name: "Yes Bank",
+                type: "private",
+                limit: "8 Crores",
+                limitValue: 8,
+                contactFee: "999",
+                interest: "10% - 15%",
+                features: ["Technology Focus", "Startup Banking", "Innovation"],
+                contact: "1800-1200-1200",
+                website: "yesbank.in",
+                details: "Technology-focused private bank known for digital banking solutions and startup ecosystem support. Offers innovative banking products, API banking, and fintech partnerships. Strong in corporate banking, investment banking, and digital payment solutions. Popular among tech companies and startups."
+            },
+            {
+                name: "Indian Bank",
+                type: "public",
+                limit: "9 Crores",
+                limitValue: 9,
+                contactFee: "999",
+                interest: "8.25% - 11.75%",
+                features: ["Tamil Nadu Base", "Agri Finance", "MSME Support"],
+                contact: "1800-425-1461",
+                website: "indianbank.in",
+                details: "Chennai-based public sector bank with strong presence in South India. Established in 1907, known for agricultural financing, MSME support, and retail banking. Offers digital banking services, mobile banking, and government business. Strong network in Tamil Nadu, Karnataka, and Andhra Pradesh."
+            },
+            {
+                name: "Bank of India",
+                type: "public",
+                limit: "12 Crores",
+                limitValue: 12,
+                contactFee: "999",
+                interest: "8.5% - 12%",
+                features: ["Star Connect", "Mobile Banking", "NRI Services"],
+                contact: "1800-103-1906",
+                website: "bankofindia.co.in",
+                details: "Mumbai-headquartered public sector bank with international presence. Known for Star Connect digital platform, mobile banking, and NRI services. Offers comprehensive banking solutions including retail, corporate, and international banking. Strong in trade finance and foreign exchange services."
+            },
+            {
+                name: "Central Bank of India",
+                type: "public",
+                limit: "7 Crores",
+                limitValue: 7,
+                contactFee: "999",
+                interest: "8.75% - 12.25%",
+                features: ["Cent Online", "Rural Banking", "Government Business"],
+                contact: "1800-200-1911",
+                website: "centralbankofindia.co.in",
+                details: "One of India's oldest banks established in 1911. Strong in rural banking, agricultural financing, and government business. Offers Cent Online digital banking platform and mobile banking services. Known for pension payments, salary accounts, and MSME financing."
+            },
+            {
+                name: "Indian Overseas Bank",
+                type: "public",
+                limit: "6 Crores",
+                limitValue: 6,
+                contactFee: "999",
+                interest: "8.5% - 11.5%",
+                features: ["IOB Mobile", "Agri Banking", "MSME Finance"],
+                contact: "1800-425-4445",
+                website: "iob.in",
+                details: "Chennai-based public sector bank with focus on South Indian markets. Known for agricultural banking, MSME financing, and retail banking services. Offers IOB Mobile banking app and digital banking solutions. Strong presence in Tamil Nadu, Kerala, and Karnataka."
+            },
+            {
+                name: "Punjab & Sind Bank",
+                type: "public",
+                limit: "5 Crores",
+                limitValue: 5,
+                contactFee: "999",
+                interest: "8.25% - 11.25%",
+                features: ["PSB Mobile", "SME Banking", "Agri Loans"],
+                contact: "1800-419-8300",
+                website: "psb.co.in",
+                details: "Public sector bank with strong presence in North India. Established in 1908, known for SME banking, agricultural loans, and retail banking. Offers PSB Mobile banking app and digital banking services. Focus on Punjab, Haryana, and Delhi NCR markets."
+            },
+            {
+                name: "UCO Bank",
+                type: "public",
+                limit: "8 Crores",
+                limitValue: 8,
+                contactFee: "999",
+                interest: "8.75% - 12%",
+                features: ["UCO mBanking", "Corporate Banking", "Trade Finance"],
+                contact: "1800-274-0123",
+                website: "ucobank.com",
+                details: "Kolkata-based public sector bank with strong presence in Eastern India. Known for corporate banking, trade finance, and treasury operations. Offers UCO mBanking mobile app and digital banking solutions. Strong in government business and infrastructure financing."
+            },
+            {
+                name: "Bank of Maharashtra",
+                type: "public",
+                limit: "4 Crores",
+                limitValue: 4,
+                contactFee: "999",
+                interest: "8.5% - 11.75%",
+                features: ["Maha Mobile", "Agri Banking", "MSME Support"],
+                contact: "1800-233-4526",
+                website: "bankofmaharashtra.in",
+                details: "Pune-based public sector bank with strong presence in Maharashtra. Established in 1935, known for agricultural banking, MSME support, and retail banking. Offers Maha Mobile banking app and digital services. Focus on Maharashtra, Karnataka, and Goa markets."
+            },
+            {
+                name: "Federal Bank",
+                type: "private",
+                limit: "10 Crores",
+                limitValue: 10,
+                contactFee: "999",
+                interest: "9.25% - 13.75%",
+                features: ["Kerala Base", "NRI Banking", "Digital Services"],
+                contact: "1800-420-1199",
+                website: "federalbank.co.in",
+                details: "Kerala-based private sector bank with strong NRI banking services. Known for digital banking innovation, NRI remittances, and retail banking. Offers comprehensive banking solutions with focus on South Indian markets. Strong in foreign exchange and international banking."
+            },
+            {
+                name: "South Indian Bank",
+                type: "private",
+                limit: "6 Crores",
+                limitValue: 6,
+                contactFee: "999",
+                interest: "9.5% - 14%",
+                features: ["SIB Mirror", "NRI Services", "SME Banking"],
+                contact: "1800-425-1809",
+                website: "southindianbank.com",
+                details: "Kerala-based private sector bank established in 1929. Known for NRI banking services, SME financing, and retail banking. Offers SIB Mirror mobile banking and digital services. Strong presence in Kerala, Tamil Nadu, and Karnataka with focus on NRI customers."
+            },
+            {
+                name: "Karur Vysya Bank",
+                type: "private",
+                limit: "5 Crores",
+                limitValue: 5,
+                contactFee: "999",
+                interest: "9.75% - 14.5%",
+                features: ["KVB DLite", "Jewelry Loans", "SME Finance"],
+                contact: "1800-200-1916",
+                website: "kvb.co.in",
+                details: "Tamil Nadu-based private sector bank known for jewelry financing and SME banking. Established in 1916, offers KVB DLite mobile banking and digital services. Strong in gold loans, jewelry financing, and small business banking. Focus on South Indian markets."
+            },
+            {
+                name: "Tamilnad Mercantile Bank",
+                type: "private",
+                limit: "3 Crores",
+                limitValue: 3,
+                contactFee: "999",
+                interest: "10% - 15%",
+                features: ["TMB Net", "Agri Banking", "MSME Loans"],
+                contact: "1800-425-1608",
+                website: "tmb.in",
+                details: "Tamil Nadu-based private sector bank established in 1921. Known for agricultural banking, MSME financing, and retail banking services. Offers TMB Net internet banking and mobile banking solutions. Strong presence in Tamil Nadu with focus on rural and semi-urban markets."
+            },
+            {
+                name: "City Union Bank",
+                type: "private",
+                limit: "4 Crores",
+                limitValue: 4,
+                contactFee: "999",
+                interest: "9.5% - 14.25%",
+                features: ["CUB Mobile", "Jewelry Loans", "SME Banking"],
+                contact: "1800-200-1947",
+                website: "cityunionbank.com",
+                details: "Tamil Nadu-based private sector bank established in 1904. Known for jewelry financing, SME banking, and retail banking services. Offers CUB Mobile banking app and digital services. Strong in gold loans, jewelry financing, and small business banking."
+            },
+            {
+                name: "Dhanlaxmi Bank",
+                type: "private",
+                limit: "2 Crores",
+                limitValue: 2,
+                contactFee: "999",
+                interest: "10.25% - 15.5%",
+                features: ["Digital Banking", "Gold Loans", "MSME Finance"],
+                contact: "1800-425-1414",
+                website: "dhanbank.com",
+                details: "Kerala-based private sector bank established in 1927. Known for digital banking innovation, gold loans, and MSME financing. Offers comprehensive banking solutions with focus on retail and small business banking. Strong presence in Kerala and Karnataka markets."
+            },
+            {
+                name: "Nainital Bank",
+                type: "private",
+                limit: "2.5 Crores",
+                limitValue: 2.5,
+                contactFee: "999",
+                interest: "10% - 15%",
+                features: ["Uttarakhand Focus", "Agri Banking", "SME Loans"],
+                contact: "1800-180-2345",
+                website: "nainitalbank.co.in",
+                details: "Uttarakhand-based private sector bank established in 1922. Known for agricultural banking, SME financing, and retail banking services. Strong presence in Uttarakhand, Uttar Pradesh, and Delhi NCR. Focus on hill state banking and rural financing."
+            }
+        ];
+
+        function createBankCard(bank) {
+            return `
+                <div class="bank-card rounded-xl p-4 sm:p-6 text-white shadow-lg hover:shadow-xl transition-all duration-300" data-type="${bank.type}" data-limit="${bank.limitValue}">
+                    <div class="flex flex-col sm:flex-row justify-between items-start mb-4">
+                        <h3 class="text-lg sm:text-xl font-bold mb-2 sm:mb-0 pr-0 sm:pr-4">${bank.name}</h3>
+                        <div class="text-left sm:text-right w-full sm:w-auto">
+                            <span class="limit-badge px-2 sm:px-3 py-1 rounded-full text-xs sm:text-sm font-semibold text-white block mb-2">
+                                ₹${bank.limit}
+                            </span>
+                            <div class="text-xs space-y-1">
+                                <div class="bg-orange-500 px-2 py-1 rounded text-white font-semibold">
+                                    Contact Fee: ₹${bank.contactFee}
+                                </div>
+                                <div class="bg-green-500 px-2 py-1 rounded text-white text-xs">
+                                    ✅ Guaranteed Available
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="space-y-2 sm:space-y-3">
+                        <div class="flex items-center">
+                            <span class="text-yellow-300">💰</span>
+                            <span class="ml-2 text-xs sm:text-sm">Interest Rate: ${bank.interest}</span>
+                        </div>
+                        
+                        <div class="flex items-center">
+                            <span class="text-green-300">📞</span>
+                            <span class="ml-2 text-xs sm:text-sm">${bank.contact}</span>
+                        </div>
+                        
+                        <div class="flex items-center">
+                            <span class="text-blue-300">🌐</span>
+                            <span class="ml-2 text-xs sm:text-sm break-all">${bank.website}</span>
+                        </div>
+                    </div>
+                    
+                    <div class="mt-4">
+                        <h4 class="text-xs sm:text-sm font-semibold mb-2 text-yellow-200">Key Features:</h4>
+                        <div class="flex flex-wrap gap-1">
+                            ${bank.features.map(feature => 
+                                `<span class="bg-white bg-opacity-20 px-2 py-1 rounded text-xs">${feature}</span>`
+                            ).join('')}
+                        </div>
+                    </div>
+                    
+                    <div class="mt-4 space-y-2">
+                        <button onclick="showBankDetails('${bank.name}')" class="w-full bg-white bg-opacity-20 hover:bg-opacity-30 py-2 rounded-lg transition-all duration-200 text-xs sm:text-sm font-medium">
+                            View Details
+                        </button>
+                        <div class="flex flex-col sm:flex-row gap-2">
+                            <button onclick="rentBank('${bank.name}', '${bank.contactFee}')" class="flex-1 bg-green-600 hover:bg-green-700 py-2 rounded-lg transition-all duration-200 text-xs sm:text-sm font-medium">
+                                🏠 Rent Account
+                            </button>
+                            <button onclick="buyBank('${bank.name}', '${bank.contactFee}')" class="flex-1 bg-red-600 hover:bg-red-700 py-2 rounded-lg transition-all duration-200 text-xs sm:text-sm font-medium">
+                                💰 Buy Account
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function renderBanks(banksToRender = banks) {
+            const grid = document.getElementById('banksGrid');
+            grid.innerHTML = banksToRender.map(createBankCard).join('');
+        }
+
+        function filterBanks() {
+            const typeFilter = document.getElementById('bankTypeFilter').value;
+            const limitFilter = document.getElementById('limitFilter').value;
+            
+            let filteredBanks = banks;
+            
+            if (typeFilter !== 'all') {
+                filteredBanks = filteredBanks.filter(bank => bank.type === typeFilter);
+            }
+            
+            if (limitFilter === 'low') {
+                filteredBanks = filteredBanks.filter(bank => bank.limitValue <= 10);
+            } else if (limitFilter === 'high') {
+                filteredBanks = filteredBanks.filter(bank => bank.limitValue > 10);
+            }
+            
+            renderBanks(filteredBanks);
+        }
+
+        function resetFilters() {
+            document.getElementById('bankTypeFilter').value = 'all';
+            document.getElementById('limitFilter').value = 'all';
+            renderBanks();
+        }
+
+        let currentPage = 'home';
+        let pageHistory = [];
+
+        function showPage(pageId) {
+            // Hide all pages
+            document.querySelectorAll('.page').forEach(page => {
+                page.classList.remove('active');
+            });
+            
+            // Show target page
+            document.getElementById(pageId).classList.add('active');
+            
+            // Update back button visibility
+            const backBtn = document.getElementById('backBtn');
+            if (pageId === 'homePage') {
+                backBtn.classList.add('hidden');
+                pageHistory = [];
+            } else {
+                backBtn.classList.remove('hidden');
+            }
+            
+            currentPage = pageId;
+        }
+
+        function goBack() {
+            if (pageHistory.length > 0) {
+                const previousPage = pageHistory.pop();
+                showPage(previousPage);
+            } else {
+                showPage('homePage');
+            }
+        }
+
+        function showBankDetails(bankName) {
+            const bank = banks.find(b => b.name === bankName);
+            pageHistory.push(currentPage);
+            
+            const detailsHTML = `
+                <div class="space-y-4 sm:space-y-6">
+                    <div class="text-center">
+                        <h2 class="text-2xl sm:text-3xl font-bold text-gray-800 mb-2">${bank.name}</h2>
+                        <div class="limit-badge inline-block px-4 py-2 rounded-full text-white font-semibold">
+                            Credit Limit: ₹${bank.limit}
+                        </div>
+                    </div>
+                    
+                    <div class="bg-gray-50 rounded-lg p-4 sm:p-6">
+                        <h3 class="text-lg sm:text-xl font-semibold text-gray-800 mb-3">About ${bank.name}</h3>
+                        <p class="text-gray-700 text-sm sm:text-base leading-relaxed">${bank.details}</p>
+                    </div>
+                    
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div class="bg-blue-50 rounded-lg p-4">
+                            <h4 class="font-semibold text-blue-800 mb-2">💰 Interest Rate</h4>
+                            <p class="text-blue-700">${bank.interest}</p>
+                        </div>
+                        
+                        <div class="bg-green-50 rounded-lg p-4">
+                            <h4 class="font-semibold text-green-800 mb-2">💳 Contact Fee</h4>
+                            <p class="text-green-700">₹${bank.contactFee}</p>
+                        </div>
+                        
+                        <div class="bg-purple-50 rounded-lg p-4">
+                            <h4 class="font-semibold text-purple-800 mb-2">📞 Contact</h4>
+                            <p class="text-purple-700">${bank.contact}</p>
+                        </div>
+                        
+                        <div class="bg-orange-50 rounded-lg p-4">
+                            <h4 class="font-semibold text-orange-800 mb-2">🌐 Website</h4>
+                            <p class="text-orange-700 break-all">${bank.website}</p>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-yellow-50 rounded-lg p-4 sm:p-6">
+                        <h4 class="font-semibold text-yellow-800 mb-3">✨ Key Features</h4>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                            ${bank.features.map(feature => 
+                                `<div class="flex items-center text-yellow-700">
+                                    <span class="text-yellow-500 mr-2">•</span>
+                                    <span class="text-sm">${feature}</span>
+                                </div>`
+                            ).join('')}
+                        </div>
+                    </div>
+                    
+                    <div class="bg-green-100 border border-green-300 rounded-lg p-4 text-center">
+                        <div class="text-green-800 font-semibold mb-2">✅ Guaranteed Package</div>
+                        <div class="text-green-700 text-sm space-y-1">
+                            <div>• Account Guaranteed Available</div>
+                            <div>• Complete Documentation Kit</div>
+                            <div>• Original Account Holder Included</div>
+                        </div>
+                    </div>
+                    
+                    <div class="flex flex-col sm:flex-row gap-3 pt-4">
+                        <button onclick="rentBank('${bank.name}', '${bank.contactFee}')" class="flex-1 bg-green-600 hover:bg-green-700 text-white py-3 px-6 rounded-lg transition-colors font-medium">
+                            🏠 Rent Account - ₹${bank.contactFee}
+                        </button>
+                        <button onclick="buyBank('${bank.name}', '${bank.contactFee}')" class="flex-1 bg-red-600 hover:bg-red-700 text-white py-3 px-6 rounded-lg transition-colors font-medium">
+                            💰 Buy Account - ₹${bank.contactFee}
+                        </button>
+                    </div>
+                </div>
+            `;
+            
+            document.getElementById('bankDetailsContent').innerHTML = detailsHTML;
+            showPage('bankDetailsPage');
+        }
+
+        function rentBank(bankName, contactFee) {
+            showPaymentPage(bankName, contactFee, 'Rent');
+        }
+
+        function buyBank(bankName, contactFee) {
+            showPaymentPage(bankName, contactFee, 'Buy');
+        }
+
+        function showPaymentPage(bankName, contactFee, type) {
+            pageHistory.push(currentPage);
+            
+            const paymentHTML = `
+                <div class="space-y-4 sm:space-y-6">
+                    <div class="text-center">
+                        <h2 class="text-xl sm:text-2xl font-bold text-gray-800">${type} ${bankName}</h2>
+                        <p class="text-gray-600 mt-2 text-sm sm:text-base">Contact Fee: ₹${contactFee}</p>
+                    </div>
+                    
+                    <div class="bg-blue-50 border border-blue-200 rounded-lg p-4 sm:p-6">
+                        <div class="text-center">
+                            <p class="text-blue-800 font-semibold text-sm sm:text-base mb-3">Payment Options</p>
+                            <div class="space-y-3">
+                                <button onclick="redirectToTelegram()" class="w-full bg-blue-600 hover:bg-blue-700 text-white py-3 px-4 rounded-lg transition-colors font-medium text-sm sm:text-base">
+                                    📱 Get UPI ID / QR Scanner (@Doler85)
+                                </button>
+                                <p class="text-xs text-blue-700">Click above to get payment details on Telegram</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <form id="paymentForm" class="space-y-4">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-1">Your Name *</label>
+                            <input type="text" id="userName" required class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 text-sm sm:text-base" placeholder="Enter your full name">
+                        </div>
+                        
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-1">Phone Number *</label>
+                            <input type="tel" id="userPhone" required class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 text-sm sm:text-base" placeholder="Enter your phone number">
+                        </div>
+                        
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-1">Telegram ID *</label>
+                            <input type="text" id="telegramId" required class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 text-sm sm:text-base" placeholder="@yourtelegramid">
+                        </div>
+                        
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-1">UTR Number *</label>
+                            <input type="text" id="utrNumber" required class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 text-sm sm:text-base" placeholder="Enter UTR/Transaction ID">
+                        </div>
+                        
+                        <div class="bg-blue-50 border border-blue-200 rounded-lg p-3 sm:p-4">
+                            <p class="text-xs sm:text-sm text-blue-800 text-center">
+                                <strong>Dealer will contact you within 20 minutes</strong><br>
+                                Thank you for your payment!
+                            </p>
+                        </div>
+                        
+                        <button type="submit" class="w-full bg-green-600 text-white py-3 px-4 rounded-lg hover:bg-green-700 transition-colors font-medium text-sm sm:text-base">
+                            Submit Payment Details
+                        </button>
+                    </form>
+                </div>
+            `;
+            
+            document.getElementById('paymentContent').innerHTML = paymentHTML;
+            showPage('paymentPage');
+            
+            document.getElementById('paymentForm').addEventListener('submit', function(e) {
+                e.preventDefault();
+                const userName = document.getElementById('userName').value;
+                const userPhone = document.getElementById('userPhone').value;
+                const telegramId = document.getElementById('telegramId').value;
+                const utrNumber = document.getElementById('utrNumber').value;
+                
+                if (userName && userPhone && telegramId && utrNumber) {
+                    showPaymentStatus(bankName, contactFee, type, {
+                        name: userName,
+                        phone: userPhone,
+                        telegram: telegramId,
+                        utr: utrNumber
+                    });
+                }
+            });
+        }
+
+        function showPaymentStatus(bankName, contactFee, type, userDetails) {
+            pageHistory.push(currentPage);
+            
+            const statusHTML = `
+                <div class="space-y-4 sm:space-y-6">
+                    <div class="text-center">
+                        <div class="w-16 h-16 sm:w-20 sm:h-20 bg-yellow-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                            <span class="text-2xl sm:text-3xl">⏳</span>
+                        </div>
+                        <h2 class="text-xl sm:text-2xl font-bold text-gray-800">Payment Pending</h2>
+                        <p class="text-gray-600 mt-2 text-sm sm:text-base">Processing your request...</p>
+                    </div>
+                    
+                    <div class="bg-yellow-50 border border-yellow-200 rounded-lg p-4 sm:p-6">
+                        <h3 class="font-semibold text-yellow-800 mb-3 text-sm sm:text-base">Transaction Details</h3>
+                        <div class="space-y-2 text-xs sm:text-sm">
+                            <div class="flex justify-between">
+                                <span class="text-yellow-700">Bank:</span>
+                                <span class="text-yellow-800 font-medium">${bankName}</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-yellow-700">Type:</span>
+                                <span class="text-yellow-800 font-medium">${type} Account</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-yellow-700">Contact Fee:</span>
+                                <span class="text-yellow-800 font-medium">₹${contactFee}</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-yellow-700">Status:</span>
+                                <span class="text-yellow-600 font-medium">⏳ Pending</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-blue-50 border border-blue-200 rounded-lg p-4 sm:p-6">
+                        <h3 class="font-semibold text-blue-800 mb-3 text-sm sm:text-base">Your Details</h3>
+                        <div class="space-y-2 text-xs sm:text-sm">
+                            <div class="flex justify-between">
+                                <span class="text-blue-700">Name:</span>
+                                <span class="text-blue-800 font-medium">${userDetails.name}</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-blue-700">Phone:</span>
+                                <span class="text-blue-800 font-medium">${userDetails.phone}</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-blue-700">Telegram:</span>
+                                <span class="text-blue-800 font-medium">${userDetails.telegram}</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-blue-700">UTR:</span>
+                                <span class="text-blue-800 font-medium">${userDetails.utr}</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-green-50 border border-green-200 rounded-lg p-4 sm:p-6 text-center">
+                        <div class="text-green-800 font-semibold mb-2 text-sm sm:text-base">🕐 What's Next?</div>
+                        <div class="text-green-700 text-xs sm:text-sm space-y-1">
+                            <div>• Dealer will contact you within 20 minutes</div>
+                            <div>• You'll receive account holder details</div>
+                            <div>• Complete documentation will be provided</div>
+                            <div>• Original holder will be included</div>
+                        </div>
+                    </div>
+                    
+                    <button onclick="showPage('homePage')" class="w-full bg-blue-600 hover:bg-blue-700 text-white py-3 px-4 rounded-lg transition-colors font-medium text-sm sm:text-base">
+                        Back to Home
+                    </button>
+                </div>
+            `;
+            
+            document.getElementById('paymentStatusContent').innerHTML = statusHTML;
+            showPage('paymentStatusPage');
+        }
+
+        function closeDisclaimer() {
+            document.getElementById('disclaimer').style.display = 'none';
+        }
+
+        function redirectToTelegram() {
+            window.open('https://t.me/Doler85', '_blank');
+        }
+
+        // Event listeners
+        document.getElementById('bankTypeFilter').addEventListener('change', filterBanks);
+        document.getElementById('limitFilter').addEventListener('change', filterBanks);
+
+        // Initial render
+        renderBanks();
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'96af398286704814',t:'MTc1NDQ5MDU0OC4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
